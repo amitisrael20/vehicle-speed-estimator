@@ -1,0 +1,31 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Videos (input and output) - too large for Git
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# YOLO model weights - downloaded automatically
+*.pt
+
+# Output logs
+*.csv
+
+# Ultralytics run outputs
+runs/
+
+# Editor / OS junk
+.vscode/
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
