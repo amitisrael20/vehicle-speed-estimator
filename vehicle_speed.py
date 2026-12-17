@@ -1,13 +1,20 @@
 import cv2
 import csv
 import math
+import sys
+import os
 import numpy as np
 from collections import defaultdict, deque
 from ultralytics import YOLO
 
-VIDEO_IN   = "video.mp4"
-VIDEO_OUT  = "output_speed.mp4"
-LOG_CSV    = "speed_log.csv"
+
+# Video path comes from the command line; falls back to video.mp4
+VIDEO_IN   = sys.argv[1] if len(sys.argv) > 1 else "video.mp4"
+
+# Name the outputs after the input, e.g. videos/highway.mp4 -> highway_speed.mp4
+name       = os.path.splitext(os.path.basename(VIDEO_IN))[0]
+VIDEO_OUT  = f"{name}_speed.mp4"
+LOG_CSV    = f"{name}_speed_log.csv"
 
 # 1. UPGRADED MODEL: YOLO26 Medium for high accuracy and stable tracking
 MODEL_PATH = "yolo26m.pt"
